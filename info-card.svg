@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="490" height="300" viewBox="0 0 490 300" role="img" aria-label="Muntakim23 GitHub profile">
+<rect width="490" height="300" rx="12" fill="#0d1117"/>
+<g font-family="monospace" font-size="15" fill="#e6edf3">
+<text x="28" y="40" fill="#7ee787">Muntakim23@github</text>
+<text x="28" y="65" fill="#30363d">────────────────────────────────────────</text>
+<g><text x="28" y="105"><tspan fill="#7ee787">Name     </tspan> MUNTAKiM</text><animate attributeName="opacity" from="0" to="1" begin="0.2s" dur="0.4s" fill="freeze"/></g>
+<g><text x="28" y="137"><tspan fill="#7ee787">Profile  </tspan> github.com/Muntakim23</text><animate attributeName="opacity" from="0" to="1" begin="0.5s" dur="0.4s" fill="freeze"/></g>
+<g><text x="28" y="169"><tspan fill="#7ee787">Status   </tspan> building &amp; exploring</text><animate attributeName="opacity" from="0" to="1" begin="0.8s" dur="0.4s" fill="freeze"/></g>
+<text x="28" y="235" fill="#8b949e">$ _</text>
+</g></svg>
