@@ -1,123 +1,23 @@
-#!/usr/bin/env python3
-"""
-Scrape real daily contribution counts from GitHub's public, unauthenticated
-contributions endpoint (the same fragment the profile page itself uses) and
-write data/contributions.json with the raw days plus derived stats
-(current streak, longest streak, best day, monthly totals).
+import json, datetime, html
+from pathlib import Path
 
-No token, no auth, no GraphQL -- just the public HTML GitHub already serves.
-Run daily by .github/workflows/update-profile-art.yml.
-"""
-import datetime
-import json
-import os
-import re
-import sys
-
-import requests
-from bs4 import BeautifulSoup
-
-USERNAME = os.environ.get("GH_PROFILE_USER", "Muntakim23")
-URL = f"https://github.com/users/{USERNAME}/contributions"
-OUT_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "contributions.json")
-
-
-def fetch_days():
-    resp = requests.get(URL, headers={"User-Agent": "profile-readme-bot/1.0"}, timeout=30)
-    resp.raise_for_status()
-    soup = BeautifulSoup(resp.text, "html.parser")
-
-    cells = soup.select("td.ContributionCalendar-day")
-    if not cells:
-        print("no calendar cells found -- github markup may have changed", file=sys.stderr)
-        sys.exit(1)
-
-    days = []
-    for td in cells:
-        date = td.get("data-date")
-        if not date:
-            continue
-        td_id = td.get("id")
-        tooltip_el = soup.find("tool-tip", attrs={"for": td_id}) if td_id else None
-        text = tooltip_el.get_text(strip=True) if tooltip_el else ""
-        if re.search(r"no contributions", text, re.I):
-            count = 0
-        else:
-            m = re.match(r"(\d+)", text)
-            count = int(m.group(1)) if m else 0
-        days.append({"date": date, "count": count})
-
-    days.sort(key=lambda d: d["date"])
-    return days
-
-
-def compute_current_streak(days):
-    idx = len(days) - 1
-    if days[idx]["count"] == 0:
-        idx -= 1  # today isn't over yet -- don't break the streak on it
-    streak = 0
-    end_idx = idx
-    while idx >= 0 and days[idx]["count"] > 0:
-        streak += 1
-        idx -= 1
-    start_idx = idx + 1
-    if streak == 0:
-        return 0, None, None
-    return streak, days[start_idx]["date"], days[end_idx]["date"]
-
-
-def compute_longest_streak(days):
-    longest = run = 0
-    longest_start = longest_end = None
-    run_start_idx = None
-    for i, d in enumerate(days):
-        if d["count"] > 0:
-            if run == 0:
-                run_start_idx = i
-            run += 1
-            if run > longest:
-                longest = run
-                longest_start = days[run_start_idx]["date"]
-                longest_end = days[i]["date"]
-        else:
-            run = 0
-    return longest, longest_start, longest_end
-
-
-def build_data(days):
-    total = sum(d["count"] for d in days)
-    active_days = sum(1 for d in days if d["count"] > 0)
-    best = max(days, key=lambda d: d["count"])
-    cur_len, cur_start, cur_end = compute_current_streak(days)
-    long_len, long_start, long_end = compute_longest_streak(days)
-
-    monthly = {}
-    for d in days:
-        key = d["date"][:7]
-        monthly[key] = monthly.get(key, 0) + d["count"]
-    monthly_list = [{"month": k, "total": v} for k, v in sorted(monthly.items())]
-
-    return {
-        "username": USERNAME,
-        "generated_at": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "range": {"start": days[0]["date"], "end": days[-1]["date"]},
-        "total_contributions": total,
-        "active_days": active_days,
-        "avg_per_active_day": round(total / active_days, 1) if active_days else 0,
-        "current_streak": {"length": cur_len, "start": cur_start, "end": cur_end},
-        "longest_streak": {"length": long_len, "start": long_start, "end": long_end},
-        "best_day": {"date": best["date"], "count": best["count"]},
-        "monthly": monthly_list,
-        "days": days,
-    }
-
-
-if __name__ == "__main__":
-    days = fetch_days()
-    data = build_data(days)
-    os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
-    with open(OUT_PATH, "w") as f:
-        json.dump(data, f, indent=2)
-    print(f"wrote {OUT_PATH}: {data['total_contributions']} contributions, "
-          f"current streak {data['current_streak']['length']}, "
-          f"longest streak {data['longest_streak']['length']}")
+root = Path(__file__).resolve().parent.parent
+data = json.loads((root / 'data/contributions.json').read_text(encoding='utf-8'))
+days = data['days']
+if not days:
+    raise ValueError('Contribution data is empty')
+colors = ['#161b22', '#0e4429', '#006d32', '#26a641', '#39d353']
+start = datetime.date.fromisoformat(days[0]['date'])
+start -= datetime.timedelta(days=(start.weekday() + 1) % 7)
+parts = ['<svg xmlns="http://www.w3.org/2000/svg" width="860" height="174" viewBox="0 0 860 174" role="img" aria-label="GitHub contribution calendar for Muntakim23">', '<rect width="860" height="174" rx="12" fill="#0d1117"/>', '<text x="24" y="30" fill="#e6edf3" font-family="monospace" font-size="15">Muntakim23 / contribution activity</text>']
+for day in days:
+    date = datetime.date.fromisoformat(day['date'])
+    offset = (date - start).days
+    week, weekday = divmod(offset, 7)
+    count = day['count']
+    level = 0 if count == 0 else 1 if count <= 2 else 2 if count <= 5 else 3 if count <= 9 else 4
+    x, y = 24 + week * 15, 45 + weekday * 15
+    parts.append(f'<rect x="{x}" y="{y}" width="11" height="11" rx="2" fill="{colors[level]}"><title>{html.escape(day["date"])}: {count} contributions</title><animate attributeName="opacity" from="0" to="1" dur="0.25s" begin="{week * 0.025 + weekday * 0.035:.3f}s" fill="freeze"/></rect>')
+parts.append(f'<text x="24" y="164" fill="#8b949e" font-family="monospace" font-size="12">{data["total_contributions"]:,} contributions in the displayed period</text></svg>')
+(root / 'contrib-heatmap.svg').write_text('\n'.join(parts), encoding='utf-8')
+print('Rendered', len(days), 'days')
