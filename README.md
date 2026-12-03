@@ -1,21 +1,21 @@
 <p align="center">
-  <img src="./console.svg" alt="MUNTAKiM (@Muntakim23), an animated GitHub terminal" width="840" />
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/deck-light.svg"><img src="assets/deck.svg" width="100%" alt="MUNTAKiM (@Muntakim23). An animated terminal showing whoami and public repositories."></picture>
 </p>
 
-### `$ whoami --details`
+<p align="center">
+<a href="https://github.com/Muntakim23/timefold"><picture><source media="(prefers-color-scheme: light)" srcset="assets/card-timefold-light.svg"><img src="assets/card-timefold.svg" width="49%" alt="timefold: Local-first notebook and calendar."></picture></a>
+<a href="https://github.com/Muntakim23/Muntakim23"><picture><source media="(prefers-color-scheme: light)" srcset="assets/card-Muntakim23-light.svg"><img src="assets/card-Muntakim23.svg" width="49%" alt="Muntakim23: Animated GitHub profile."></picture></a>
+</p>
 
-<img src="./info-card.svg" alt="Muntakim23 GitHub profile information" width="490" />
+<p align="center">
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/overview-light.svg"><img src="assets/overview.svg" width="49%" alt="Public GitHub stars, commits in the last year, pull requests, repositories, followers, and merge ratio."></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/languages-light.svg"><img src="assets/languages.svg" width="49%" alt="Languages by bytes across public repositories."></picture>
+</p>
 
-### `$ ls repositories/`
+<p align="center">
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/city-light.svg"><img src="assets/city.svg" width="100%" alt="A year of GitHub contributions drawn as a city, with a rover driving past the blocks."></picture>
+</p>
 
-- [Profile artwork and generators](https://github.com/Muntakim23/Muntakim23)
-- [Browse public repositories](https://github.com/Muntakim23?tab=repositories)
-
-### `$ git activity`
-
-<img src="./contrib-heatmap.svg" alt="Animated contribution calendar for Muntakim23" width="840" />
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Muntakim23/Muntakim23/output/github-contribution-grid-snake-dark.svg" />
-  <img alt="GitHub contribution snake" src="https://raw.githubusercontent.com/Muntakim23/Muntakim23/output/github-contribution-grid-snake.svg" width="840" />
-</picture>
+<p align="center">
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/interests-light.svg"><img src="assets/interests.svg" width="100%" alt="Project interests: local-first apps, mobile development, and data visualization."></picture>
+</p>

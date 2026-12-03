@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="794" height="58" viewBox="0 0 794 58" role="img" aria-labelledby="title">
+<title id="title">Project interests: Local-first apps, Mobile development, Data visualization</title>
+<style>
+@media(prefers-reduced-motion:no-preference){
+  .enter{animation:enter .55s ease-out backwards;animation-delay:var(--delay,0s)}
+  .cursor{animation:blink 1.1s step-end infinite}
+  .rover{animation:drive 18s linear infinite alternate}
+}
+@keyframes enter{from{opacity:0;transform:translateY(4px)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes drive{to{transform:translate(572px,0)}}
+</style>
+<rect x="0.5" y="0.5" width="793" height="57" rx="6" fill="#f1f2f7" stroke="#cbd0e2"/>
+<g font-family="ui-monospace, SFMono-Regular, Consolas, monospace"><text x="16" y="22" fill="#343b58" font-size="14" font-weight="700">project interests</text><text x="16" y="44" fill="#006783" font-size="13" >• Local-first apps</text><text x="201" y="44" fill="#6943a6" font-size="13" >• Mobile development</text><text x="386" y="44" fill="#a44528" font-size="13" >• Data visualization</text></g>
+</svg>
