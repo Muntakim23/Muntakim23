@@ -1,21 +1,21 @@
-<div align="center">
+<p align="center">
+  <img src="./console.svg" alt="MUNTAKiM (@Muntakim23), an animated GitHub terminal" width="840" />
+</p>
 
-### `Muntakim23@github ~ $ ./contributions.sh`
+### `$ whoami --details`
 
-<img src="./contrib-heatmap.svg" alt="Animated contribution calendar for Muntakim23" width="860" />
+<img src="./info-card.svg" alt="Muntakim23 GitHub profile information" width="490" />
 
-### `Muntakim23@github ~ $ whoami`
+### `$ ls repositories/`
 
-<table><tr>
-<td><img src="./portrait.svg" alt="ASCII portrait of Muntakim" width="370" /></td>
-<td><img src="./info-card.svg" alt="Muntakim23 GitHub profile information" width="490" /></td>
-</tr></table>
+- [Profile artwork and generators](https://github.com/Muntakim23/Muntakim23)
+- [Browse public repositories](https://github.com/Muntakim23?tab=repositories)
 
-### `Muntakim23@github ~ $ ./snake.sh`
+### `$ git activity`
+
+<img src="./contrib-heatmap.svg" alt="Animated contribution calendar for Muntakim23" width="840" />
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Muntakim23/Muntakim23/output/github-contribution-grid-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Muntakim23/Muntakim23/output/github-contribution-grid-snake.svg" />
-  <img alt="GitHub contribution snake" src="https://raw.githubusercontent.com/Muntakim23/Muntakim23/output/github-contribution-grid-snake.svg" />
+  <img alt="GitHub contribution snake" src="https://raw.githubusercontent.com/Muntakim23/Muntakim23/output/github-contribution-grid-snake.svg" width="840" />
 </picture>
-</div>
