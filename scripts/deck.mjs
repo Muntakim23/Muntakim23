@@ -120,7 +120,7 @@ ${once('s1', OUT1)}${once('s2', P2)}${once('s4', END)}
   return frame({
     width: FULL,
     height,
-    title: 'remi@hong-kong: ~',
+    title: 'Muntakim23@github: ~',
     label: `beautifulremi. A terminal: whoami prints “${MOTTO}”; ls work/ lists ${LISTING.map((item) => item.name).join(', ')} and more.`,
     css,
     defs,

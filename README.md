@@ -3,13 +3,13 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/Muntakim23/timefold"><picture><source media="(prefers-color-scheme: light)" srcset="assets/ref-card-timefold-light.svg"><img src="assets/ref-card-timefold.svg" width="419" alt="timefold: Local-first notebook and calendar."></picture></a>
-<a href="https://github.com/Muntakim23/Muntakim23"><picture><source media="(prefers-color-scheme: light)" srcset="assets/ref-card-Muntakim23-light.svg"><img src="assets/ref-card-Muntakim23.svg" width="419" alt="Muntakim23: Animated GitHub profile."></picture></a>
+<a href="https://github.com/Muntakim23/timefold"><picture><source media="(prefers-color-scheme: light)" srcset="assets/ref-card-timefold-light.svg"><img src="assets/ref-card-timefold.svg" width="49%" alt="timefold: Local-first notebook and calendar."></picture></a>
+<a href="https://github.com/Muntakim23/Muntakim23"><picture><source media="(prefers-color-scheme: light)" srcset="assets/ref-card-Muntakim23-light.svg"><img src="assets/ref-card-Muntakim23.svg" width="49%" alt="Muntakim23: Animated GitHub profile."></picture></a>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/ref-overview-light.svg"><img src="assets/ref-overview.svg" width="419" alt="Public GitHub stars, commits in the last year, pull requests, repositories, followers, and merge ratio."></picture>
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/ref-languages-light.svg"><img src="assets/ref-languages.svg" width="419" alt="Languages by bytes across public repositories."></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/ref-overview-light.svg"><img src="assets/ref-overview.svg" width="49%" alt="Public GitHub stars, commits in the last year, pull requests, repositories, followers, and merge ratio."></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/ref-languages-light.svg"><img src="assets/ref-languages.svg" width="49%" alt="Languages by bytes across public repositories."></picture>
 </p>
 
 <p align="center">
