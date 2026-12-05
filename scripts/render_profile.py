@@ -93,7 +93,7 @@ def render(p, repos, languages, stats, days, start, end):
     terminal += label(18, 143, " / ".join(repo["name"] for repo in repos), cyan, 14, 'class="enter" style="--delay:.42s"')
     terminal += rect(18, 149, 8, 12, orange, extra='class="cursor"')
     terminal += label(772, 151, "PUBLIC GITHUB", muted, 11, 'text-anchor="end"')
-    panel("deck", 794, 170, f"{USER} terminal. To all developers taking refuge among the repositories: we are here. We are waiting. Public repositories: " + ", ".join(repo["name"] for repo in repos), terminal)
+    panel("terminal", 794, 170, f"{USER} terminal. To all developers taking refuge among the repositories: we are here. We are waiting. Public repositories: " + ", ".join(repo["name"] for repo in repos), terminal)
 
     descriptions = {"timefold": "Local-first notebook and calendar", USER: "Animated GitHub profile"}
     for repo in repos:
