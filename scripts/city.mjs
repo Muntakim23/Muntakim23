@@ -60,12 +60,12 @@ export function drawCity(year, { freeze } = {}) {
     let bars = '';
     for (const day of week) {
       const [x, y] = top(i, day.weekday);
-      ground += `M${x} ${y}l${A} ${B}l${-A} ${B}l${-A} ${-B}z`;
+      ground += `<path class="a appear" style="--appear:${n(i * 0.025 + day.weekday * 0.035)}s" d="M${x} ${y}l${A} ${B}l${-A} ${B}l${-A} ${-B}z"/>`;
       if (day.count === 0) continue;
       // The light reaches this week at `arrive`; the days rise one after another along it.
       const arrive = (LAP * WALK * (i + 0.5)) / N + day.weekday * 0.05;
       const h = tall(day.count);
-      bars += `<g transform="translate(${x} ${n(y + 2 * B)})" clip-path="url(#above)"><g class="a bar" style="--h:${h}px;--d:${n(arrive - LEAD)}s"><use href="#${block(day)}"/><use class="a glint" href="#lid" y="${-h}" opacity="0"/></g></g>`;
+      bars += `<g class="a appear" style="--appear:${n(i * 0.025 + day.weekday * 0.035)}s"><g transform="translate(${x} ${n(y + 2 * B)})" clip-path="url(#above)"><g class="a bar" style="--h:${h}px;--d:${n(arrive - LEAD)}s"><use href="#${block(day)}"/><use class="a glint" href="#lid" y="${-h}" opacity="0"/></g></g></g>`;
     }
     // Depth: the curtain is drawn here, after week i and before week i + 1, and
     // shown only while it stands in week i. Weeks nearer the viewer are drawn
@@ -119,7 +119,9 @@ ${text(cx0 + cw, 158, `peak ${peak}`, { anchor: 'end', fill: C.muted })}
   const STOP = WALK + 0.035; // the parade takes its last steps a little after the light has left
   // A block never changes shape: it is lowered through the ground, which cuts
   // it off (the clip above), and raised again.
-  const css = `.bar{${anim('bar', LAP)}}
+  const css = `.appear{animation:appear .4s ease-out backwards;animation-delay:calc(var(--appear) - var(--t,0s))}
+@keyframes appear{from{opacity:0;transform:translateY(-5px)}}
+.bar{${anim('bar', LAP)}}
 @keyframes bar{0%{transform:translateY(0);animation-timing-function:cubic-bezier(.2,.7,.4,1)}${at(LIFT)}%{transform:translateY(calc(var(--h)*-.07));animation-timing-function:cubic-bezier(.6,0,.9,.4)}${at(DOWN)}%,${at(LEAD)}%{transform:translateY(var(--h));animation-timing-function:cubic-bezier(.16,1,.3,1)}${at(OVER)}%{transform:translateY(calc(var(--h)*-.12));animation-timing-function:cubic-bezier(.4,0,.6,1)}${at(REST)}%,100%{transform:translateY(0)}}
 .glint{animation:glint ${LAP}s ease-out infinite;animation-delay:calc(var(--d,0s) + ${LEAD + 0.22}s - var(--t,0s))}
 @keyframes glint{0%{opacity:0}${at(0.12)}%{opacity:.5}${at(0.75)}%,100%{opacity:0}}
@@ -153,7 +155,7 @@ ${text(cx0 + cw, 158, `peak ${peak}`, { anchor: 'end', fill: C.muted })}
     label: `${count} contributions in ${N} weeks, drawn as a city of blocks, one per day. Active on ${year.activeDays} days; the busiest day had ${year.best}. Claude's mascot walks the street in front, smiling.`,
     css,
     defs,
-    body: `<path d="${ground}" fill="${C.ground}" stroke="${C.bg}" stroke-width="0.7"/>
+    body: `<g fill="${C.ground}" stroke="${C.bg}" stroke-width="0.7">${ground}</g>
 ${glow}
 ${city}${figures}
 ${chart}

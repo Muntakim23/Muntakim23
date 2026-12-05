@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-<img src="contrib-heatmap.svg" width="100%" alt="Animated GitHub contribution calendar for Muntakim23" />
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/ref-city-reveal-light.svg"><img src="assets/ref-city-reveal.svg" width="100%" alt="Animated contribution city with walking AI mascots"></picture>
 </p>
 
 <p align="center">
