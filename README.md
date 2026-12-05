@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/ref-city-light.svg"><img src="assets/ref-city.svg" width="100%" alt="A year of GitHub contributions drawn as a city, with a Claude-style pixel mascot leading three companions along the street."></picture>
+<img src="contrib-heatmap.svg" width="100%" alt="Animated GitHub contribution calendar for Muntakim23" />
 </p>
 
 <p align="center">
