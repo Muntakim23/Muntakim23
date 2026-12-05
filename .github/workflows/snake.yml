@@ -33,12 +33,16 @@ jobs:
       - name: Render Heatmap
         run: python scripts/render_heatmap_svg.py
 
+      - name: Render profile dashboard
+        run: python scripts/render_profile.py
+
       - name: Commit Heatmap
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "Update contribution heatmap [skip ci]"
           file_pattern: |
             contrib-heatmap.svg
+            assets/*.svg
             data/contributions.json
 
   snake:
