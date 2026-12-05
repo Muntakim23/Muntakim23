@@ -34,7 +34,9 @@ jobs:
         run: python scripts/render_heatmap_svg.py
 
       - name: Render profile dashboard
-        run: python scripts/render_profile.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/render.mjs
 
       - name: Commit Heatmap
         uses: stefanzweifel/git-auto-commit-action@v5
