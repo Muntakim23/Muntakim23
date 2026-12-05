@@ -2,7 +2,7 @@
 // that powers on once, and a shell that types two commands at a human pace.
 // One gleam crosses the name when the shell is done. Static data, no dependencies.
 
-import { LISTING, MOTTO, PROJECTS } from './config.mjs';
+import { MOTTO } from './config.mjs';
 import { CH, CW, EASE, FULL, anim, frame, glyph, n, text, textWidth } from './kit.mjs';
 import { C } from './palette.mjs';
 
@@ -59,42 +59,24 @@ ${twinkle}
   // ---- shell
   const X = 20, TX = X + CW * 2, LH = 16;
   const y = (line) => n(gy + bandH + 8 + line * LH);
-  const cmd1 = 'whoami', cmd2 = 'ls work/';
+  const cmd1 = 'Hey';
   const prompt = (line, cls) => text(X, y(line), '>', { fill: C.ink, cls });
   const cover = (line, s, cls) => `<rect class="a ${cls}" x="${TX - 0.5}" y="${y(line)}" width="${textWidth(s) + 1}" height="${CH}" fill="${C.bg}" transform="translate(${textWidth(s) + 1} 0)"/>`;
-
-  let lx = X;
-  const tintOf = ({ name, tint }) => C[tint ?? PROJECTS.find((p) => p.name === name).tint];
-  const listing = [...LISTING.map((item) => [item.name, tintOf(item)]), ['....', C.muted]].map(([word, fill], k) => {
-    const out = `<g class="a ls" style="--k:${k}">${text(lx, y(3), word, { fill })}</g>`;
-    lx += textWidth(word) + CW * 2;
-    return out;
-  }).join('');
-  if (lx - CW * 2 > FULL - X) throw new Error('The project listing is wider than the shell');
 
   const shell = `${prompt(0)}
 ${text(TX, y(0), cmd1)}${cover(0, cmd1, 'type1')}
 <g class="a s1">${text(X, y(1), MOTTO, { fill: C.yellow })}</g>
-${prompt(2, 'a s2')}
-<g class="a s2">${text(TX, y(2), cmd2)}</g>${cover(2, cmd2, 'type2')}
-${listing}
-${prompt(4, 'a s4')}
-<g class="a cursor" transform="translate(0 ${4 * LH})"><rect class="a blink" x="${TX}" y="${y(0)}" width="${CW}" height="${CH}" fill="${C.ink}"/></g>`;
+${prompt(2, 'a s4')}
+<g class="a cursor" transform="translate(0 ${2 * LH})"><rect class="a blink" x="${TX}" y="${y(0)}" width="${CW}" height="${CH}" fill="${C.ink}"/></g>`;
 
-  const height = Math.ceil(y(4) + CH + 7);
-  // ---- timeline, in seconds. Everything here plays once.
-  //   0.15  the display powers on, left to right
-  //   1.0   whoami is typed, at an uneven human pace; a beat; the answer prints
-  //   2.7   ls work/ is typed; a beat; the names print one after another
-  //   4.3   the prompt returns. From here only the cursor and the sparks move.
-  //   4.8   one gleam crosses the name
+  const height = Math.ceil(y(2) + CH + 7);
   const keys = (start, word, seed) => {
     const r = seeded(seed);
     let t = start;
     return [...word].map(() => (t += 0.07 + r() * 0.11)); // the moment each key lands
   };
-  const k1 = keys(1.0, cmd1, 3), k2 = keys(2.7, cmd2, 8);
-  const OUT1 = k1.at(-1) + 0.32, P2 = OUT1 + 0.35, OUT2 = k2.at(-1) + 0.3, END = OUT2 + 0.42;
+  const k1 = keys(1.0, cmd1, 3);
+  const OUT1 = k1.at(-1) + 0.32, END = OUT1 + 0.42;
   const pct = (t) => n((t / END) * 100);
   // A cover slides off the command one character per keystroke.
   const typed = (cls, times) => `.${cls}{animation:${cls} ${n(END)}s steps(1,end) 1 backwards;animation-delay:calc(0s - var(--t,0s))}
@@ -111,17 +93,15 @@ ${prompt(4, 'a s4')}
 @keyframes blink{0%{opacity:1}55%{opacity:0}}
 @keyframes show{from{opacity:0}to{opacity:1}}
 ${typed('type1', k1)}
-${typed('type2', k2)}
-${once('s1', OUT1)}${once('s2', P2)}${once('s4', END)}
-.ls{animation:show .01s linear 1 backwards;animation-delay:calc(${n(OUT2)}s + var(--k) * 45ms - var(--t,0s))}
+${once('s1', OUT1)}${once('s4', END)}
 .cursor{animation:cursor ${n(END)}s steps(1,end) 1 backwards;animation-delay:calc(0s - var(--t,0s))}
-@keyframes cursor{0%{transform:translate(0,0)}${cursorAt(k1, 0)}${pct(P2)}%{transform:translate(0,${2 * LH}px)}${cursorAt(k2, 2)}100%{transform:translate(0,${4 * LH}px)}}`;
+@keyframes cursor{0%{transform:translate(0,0)}${cursorAt(k1, 0)}100%{transform:translate(0,${2 * LH}px)}}`;
 
   return frame({
     width: FULL,
     height,
     title: 'Muntakim23@github: ~',
-    label: `beautifulremi. A terminal: whoami prints “${MOTTO}”; ls work/ lists ${LISTING.map((item) => item.name).join(', ')} and more.`,
+    label: `Muntakim23. Hey. ${MOTTO}`,
     css,
     defs,
     body: `${band}\n${shell}`,

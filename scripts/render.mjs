@@ -105,7 +105,7 @@ const overview = {
 const panels = {};
 for (const [theme, suffix] of [['dark', ''], ['light', '-light']]) {
   setTheme(theme);
-  panels[`deck${suffix}.svg`] = drawDeck({ freeze });
+  panels[`deck-hey${suffix}.svg`] = drawDeck({ freeze });
   panels[`overview${suffix}.svg`] = drawOverview(overview, { freeze });
   panels[`languages${suffix}.svg`] = drawLanguages(languages, { freeze });
   panels[`city-large${suffix}.svg`] = drawCity(year, { freeze });
