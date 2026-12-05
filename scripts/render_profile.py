@@ -88,12 +88,12 @@ def render(p, repos, languages, stats, days, start, end):
     terminal += f'<path d="M1 33h792" stroke="{border}"/>'
     terminal += label(18, 57, "$ whoami", green, 14)
     terminal += label(18, 81, "MUNTAKiM", orange, 23, 'font-weight="700" class="enter"')
-    terminal += label(155, 80, "building & exploring", ink, 14, 'class="enter"')
-    terminal += label(18, 113, "$ ls work/", green, 14, 'class="enter" style="--delay:.22s"')
-    terminal += label(18, 138, "    ".join(repo["name"] for repo in repos), cyan, 14, 'class="enter" style="--delay:.42s"')
+    terminal += label(18, 101, "To all developers taking refuge among the repositories: we are here. We are waiting.", ink, 13, 'class="enter"')
+    terminal += label(18, 122, "$ ls work/", green, 14, 'class="enter" style="--delay:.22s"')
+    terminal += label(18, 143, " / ".join(repo["name"] for repo in repos), cyan, 14, 'class="enter" style="--delay:.42s"')
     terminal += rect(18, 149, 8, 12, orange, extra='class="cursor"')
     terminal += label(772, 151, "PUBLIC GITHUB", muted, 11, 'text-anchor="end"')
-    panel("deck", 794, 170, f"{USER} terminal. Public repositories: " + ", ".join(repo["name"] for repo in repos), terminal)
+    panel("deck", 794, 170, f"{USER} terminal. To all developers taking refuge among the repositories: we are here. We are waiting. Public repositories: " + ", ".join(repo["name"] for repo in repos), terminal)
 
     descriptions = {"timefold": "Local-first notebook and calendar", USER: "Animated GitHub profile"}
     for repo in repos:

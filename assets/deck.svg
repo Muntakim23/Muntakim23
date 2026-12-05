@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="794" height="170" viewBox="0 0 794 170" role="img" aria-labelledby="title">
-<title id="title">Muntakim23 terminal. Public repositories: Muntakim23, timefold</title>
+<title id="title">Muntakim23 terminal. To all developers taking refuge among the repositories: we are here. We are waiting. Public repositories: Muntakim23, timefold</title>
 <style>
 @media(prefers-reduced-motion:no-preference){
   .enter{animation:enter .55s ease-out backwards;animation-delay:var(--delay,0s)}
@@ -11,5 +11,5 @@
 @keyframes drive{to{transform:translate(572px,0)}}
 </style>
 <rect x="0.5" y="0.5" width="793" height="169" rx="6" fill="#1a1b26" stroke="#34394e"/>
-<g font-family="ui-monospace, SFMono-Regular, Consolas, monospace"><circle cx="16" cy="17" r="3.5" fill="#f09473"/><circle cx="29" cy="17" r="3.5" fill="#c6a5fc"/><circle cx="42" cy="17" r="3.5" fill="#a9d87b"/><text x="397" y="21" fill="#9aa4c9" font-size="12" text-anchor="middle">Muntakim23 / github</text><path d="M1 33h792" stroke="#34394e"/><text x="18" y="57" fill="#a9d87b" font-size="14" >$ whoami</text><text x="18" y="81" fill="#f09473" font-size="23" font-weight="700" class="enter">MUNTAKiM</text><text x="155" y="80" fill="#c0caf5" font-size="14" class="enter">building &amp; exploring</text><text x="18" y="113" fill="#a9d87b" font-size="14" class="enter" style="--delay:.22s">$ ls work/</text><text x="18" y="138" fill="#7dcfff" font-size="14" class="enter" style="--delay:.42s">Muntakim23    timefold</text><rect x="18" y="149" width="8" height="12" rx="0" fill="#f09473" class="cursor"/><text x="772" y="151" fill="#9aa4c9" font-size="11" text-anchor="end">PUBLIC GITHUB</text></g>
+<g font-family="ui-monospace, SFMono-Regular, Consolas, monospace"><circle cx="16" cy="17" r="3.5" fill="#f09473"/><circle cx="29" cy="17" r="3.5" fill="#c6a5fc"/><circle cx="42" cy="17" r="3.5" fill="#a9d87b"/><text x="397" y="21" fill="#9aa4c9" font-size="12" text-anchor="middle">Muntakim23 / github</text><path d="M1 33h792" stroke="#34394e"/><text x="18" y="57" fill="#a9d87b" font-size="14" >$ whoami</text><text x="18" y="81" fill="#f09473" font-size="23" font-weight="700" class="enter">MUNTAKiM</text><text x="18" y="101" fill="#c0caf5" font-size="13" class="enter">To all developers taking refuge among the repositories: we are here. We are waiting.</text><text x="18" y="122" fill="#a9d87b" font-size="14" class="enter" style="--delay:.22s">$ ls work/</text><text x="18" y="143" fill="#7dcfff" font-size="14" class="enter" style="--delay:.42s">Muntakim23 / timefold</text><rect x="18" y="149" width="8" height="12" rx="0" fill="#f09473" class="cursor"/><text x="772" y="151" fill="#9aa4c9" font-size="11" text-anchor="end">PUBLIC GITHUB</text></g>
 </svg>
