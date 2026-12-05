@@ -1,5 +1,5 @@
 <p align="center">
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/deck-light.svg"><img src="assets/deck.svg" width="100%" alt="MUNTAKiM (@Muntakim23). To all developers taking refuge among the repositories: we are here. We are waiting."></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/deck-light.svg?v=2"><img src="assets/deck.svg?v=2" width="100%" alt="MUNTAKiM (@Muntakim23). To all developers taking refuge among the repositories: we are here. We are waiting."></picture>
 </p>
 
 <p align="center">
