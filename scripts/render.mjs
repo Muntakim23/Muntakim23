@@ -108,7 +108,7 @@ for (const [theme, suffix] of [['dark', ''], ['light', '-light']]) {
   panels[`deck${suffix}.svg`] = drawDeck({ freeze });
   panels[`overview${suffix}.svg`] = drawOverview(overview, { freeze });
   panels[`languages${suffix}.svg`] = drawLanguages(languages, { freeze });
-  panels[`city-reveal${suffix}.svg`] = drawCity(year, { freeze });
+  panels[`city-large${suffix}.svg`] = drawCity(year, { freeze });
   panels[`interests${suffix}.svg`] = drawInterests({ freeze });
   PROJECTS.forEach((project, i) => {
     panels[`card-${project.name}${suffix}.svg`] = drawCard(project, stars.get(project.name), i, { freeze });

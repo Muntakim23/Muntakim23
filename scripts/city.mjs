@@ -18,10 +18,10 @@ import { BOTS, CLAWD, FULL, anim, frame, n, odometer, sprite, spriteSize, text }
 import { icon } from './icons.mjs';
 import { C } from './palette.mjs';
 
-const A = 10.6, B = 2.9; // half-width and half-height of a tile: a low, wide view
+const A = 11.2, B = 3.55; // half-width and half-height of a tile: a low, wide view
 const X0 = 152, Y0 = 46; // top corner of the first tile
 const STEPS = [3, 6, 9, 13, 17, 22, 27, 33]; // block heights, shortest to tallest
-const PANEL = 240;
+const PANEL = 292;
 const LEVELS = ['FIRST_QUARTILE', 'SECOND_QUARTILE', 'THIRD_QUARTILE', 'FOURTH_QUARTILE']; // GitHub's names, quiet to busy
 const LAP = 28; // seconds for one walk down the street, celebration included
 const WALK = 0.86; // the share of a lap spent walking
@@ -98,14 +98,14 @@ ${text(R, 76, `active days ${String(year.activeDays).padStart(4)}`, { anchor: 'e
 ${text(R, 92, `best day ${String(year.best).padStart(7)}`, { anchor: 'end', fill: C.muted })}`;
 
   // ---- bottom left: the last 31 days
-  const cx0 = 16, cw = 176, cy0 = 178, chh = 46;
+  const cx0 = 16, cw = 176, cy0 = 230, chh = 46;
   const peak = Math.max(...year.recent, 1);
   const pts = year.recent.map((count, k) => [n(cx0 + (k * cw) / (year.recent.length - 1)), n(cy0 + chh - (count / peak) * chh)]);
   const line = pts.map(([x, y], k) => `${k ? 'L' : 'M'}${x} ${y}`).join('');
   const length = n(pts.slice(1).reduce((sum, [x, y], k) => sum + Math.hypot(x - pts[k][0], y - pts[k][1]), 0));
   const [ex, ey] = pts.at(-1);
-  const chart = `${text(cx0, 158, 'last 31 days', { fill: C.muted })}
-${text(cx0 + cw, 158, `peak ${peak}`, { anchor: 'end', fill: C.muted })}
+  const chart = `${text(cx0, 210, 'last 31 days', { fill: C.muted })}
+${text(cx0 + cw, 210, `peak ${peak}`, { anchor: 'end', fill: C.muted })}
 <path d="M${cx0} ${cy0 + chh + 0.5}H${cx0 + cw}" stroke="${C.line}"/>
 <path d="${line}L${cx0 + cw} ${cy0 + chh}L${cx0} ${cy0 + chh}z" fill="url(#area)"/>
 <path class="a draw" style="--len:${length};--d:.35s" d="${line}" fill="none" stroke="${C.ink}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="${length} ${length}"/>

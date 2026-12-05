@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/ref-city-reveal-light.svg"><img src="assets/ref-city-reveal.svg" width="100%" alt="Animated contribution city with walking AI mascots"></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/ref-city-large-light.svg"><img src="assets/ref-city-large.svg" width="100%" alt="Animated contribution city with walking AI mascots"></picture>
 </p>
 
 <p align="center">
