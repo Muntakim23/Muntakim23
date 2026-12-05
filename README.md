@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/city-parade-light.svg"><img src="assets/city-parade.svg" width="100%" alt="A year of GitHub contributions drawn as a city, with a walking parade for Claude, ChatGPT, Gemini, Copilot, Grok, DeepSeek, Perplexity, and Meta AI."></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/city-walk-light.svg"><img src="assets/city-walk.svg" width="100%" alt="A year of GitHub contributions drawn as a city, with a Claude-style pixel mascot leading three companions along the street."></picture>
 </p>
 
 <p align="center">

@@ -59,33 +59,41 @@ def polygon(points, color):
     return f'<polygon points="{coordinates}" fill="{color}"/>'
 
 
-def mascot_parade(bg, ink, orange, blue, cyan, green, purple):
-    mascots = (
-        ("Claude", orange, "M8 10h8m-8 0v5m8-5v5m-4 0h.1"),
-        ("ChatGPT", green, "M12 6l5 3v6l-5 3-5-3V9zm0 0v6l5 3m-5-3-5 3"),
-        ("Gemini", blue, "M12 5l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"),
-        ("Copilot", purple, "M7 8h7v7H7zm4 3h7v7h-7"),
-        ("Grok", ink, "M7 16 17 6m-9 5a5 5 0 1 1 5 6"),
-        ("DeepSeek", blue, "M5 12q7 7 13 1l2-4-5 3-3-4-2 4z"),
-        ("Perplexity", cyan, "M8 7l8 5-8 5zm8 0-8 5 8 5z"),
-        ("Meta AI", purple, "M12 12C7 3 3 17 8 17c3 0 6-10 9-10 5 0 4 13-1 9z"),
+def city_walk(bg, orange, blue, cyan, purple):
+    sprites = (
+        (cyan, ("01100110", "11111111", "11011011", "01111110"), 2),
+        (blue, ("00111100", "01111110", "11111111", "11011011", "01111110"), 2),
+        (purple, ("01000010", "01111110", "11111111", "10111101", "11111111"), 2),
+        (orange, ("011111111110", "011111111110", "010111110110",
+                  "111111111111", "111110011111", "011111111110"), 3),
     )
     art = '''<style>
 @media(prefers-reduced-motion:no-preference){
-  .parade{animation:march 22s linear infinite alternate}
-  .mascot-step{animation:step .48s ease-in-out infinite alternate;animation-delay:var(--delay)}
+  .city-walk{animation:city-march 18s linear infinite alternate}
+  .city-step{animation:city-hop .5s ease-in-out infinite alternate;animation-delay:var(--delay)}
+  .city-feet{animation:city-stride .5s steps(2,end) infinite alternate;animation-delay:var(--delay)}
 }
-@keyframes march{to{transform:translateX(370px)}}
-@keyframes step{to{transform:translateY(-3px)}}
-</style><g class="parade">'''
-    for i, (name, color, mark) in enumerate(mascots):
-        x = 105 + i * 31
-        art += f'<g transform="translate({x} 194)"><title>{name}</title><g class="mascot-step" style="--delay:-{i * 60}ms">'
-        art += rect(1, 5, 22, 16, color, 3)
-        art += f'<path d="M5 20v4m14-4v4" stroke="{color}" stroke-width="3"/>'
-        art += f'<path d="{mark}" fill="none" stroke="{bg}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></g>'
-    art += "</g>"
-    return art + label(397, 234, "  ·  ".join(name for name, _, _ in mascots), ink, 10, 'text-anchor="middle"')
+@keyframes city-march{to{transform:translateX(485px)}}
+@keyframes city-hop{to{transform:translateY(-3px)}}
+@keyframes city-stride{to{transform:translateX(2px)}}
+</style><g class="city-walk" aria-hidden="true" shape-rendering="crispEdges">'''
+    for index, (color, rows, pixel) in enumerate(sprites):
+        x = (110, 135, 160, 188)[index]
+        height = len(rows) * pixel
+        y = 215 - height
+        art += f'<g transform="translate({x} {y})"><g class="city-step" style="--delay:-{index * 120}ms">'
+        for row, pixels in enumerate(rows):
+            for column, value in enumerate(pixels):
+                if value == "1":
+                    art += rect(column * pixel, row * pixel, pixel, pixel, color)
+        art += '<g class="city-feet">'
+        for column in ((1, 3, 8, 10) if index == 3 else (2, 5)):
+            art += rect(column * pixel, height, pixel, 3, color)
+        art += "</g>"
+        if index == 3:
+            art += rect(6, 6, 3, 3, bg) + rect(24, 6, 3, 3, bg)
+        art += "</g></g>"
+    return art + "</g>"
 
 
 def render(p, repos, languages, stats, days, start, end):
@@ -186,8 +194,8 @@ def render(p, repos, languages, stats, days, start, end):
         city += polygon([b, c, (c[0], c[1]+height), (b[0], b[1]+height)], muted if count else bg)
         city += polygon(tile, cyan if count else muted).replace("/>", f' opacity="{1 if count else .29}"/>')
     city += f'<path d="M106 219H718" stroke="{border}" stroke-width="2" stroke-dasharray="8 6"/>'
-    city += mascot_parade(bg, ink, orange, blue, cyan, green, purple)
-    panel("city-parade", 794, 240, f"{total} public contributions across {len(days)} days. {active} active days, peak {peak}. Eight AI mascots parade in front of the calendar.", city)
+    city += city_walk(bg, orange, blue, cyan, purple)
+    panel("city-walk", 794, 240, f"{total} public contributions across {len(days)} days. {active} active days, peak {peak}. A Claude-style pixel mascot leads three companions in front of the calendar.", city)
 
     topics = ["Local-first apps", "Mobile development", "Data visualization"]
     interests = label(16, 22, "project interests", ink, 14, 'font-weight="700"')
